@@ -1,0 +1,82 @@
+{
+  "img_hash": "6bf3ce974f2276d7f34f9aad46c14dda7a70ca2746697e3ee13a91341826c130",
+  "params_key": "8e06485b0d9bf6ea569046d7bdad8647",
+  "result_dir": "d:\\code\\TraeProjects\\1176\\cache\\6b\\f3\\6bf3ce974f2276d7f34f9aad46c14dda7a70ca2746697e3ee13a91341826c130\\8e06485b0d9bf6ea569046d7bdad8647",
+  "files": [
+    "favicon.ico",
+    "favicon-16x16.png",
+    "favicon-32x32.png",
+    "favicon-48x48.png",
+    "apple-touch-icon.png",
+    "android-chrome-192x192.png",
+    "android-chrome-512x512.png",
+    "mstile-150x150.png",
+    "manifest.json",
+    "browserconfig.xml",
+    "code_snippet.html"
+  ],
+  "icon_info": [
+    {
+      "name": "favicon.ico",
+      "size": "16x16"
+    },
+    {
+      "name": "favicon.ico",
+      "size": "32x32"
+    },
+    {
+      "name": "favicon.ico",
+      "size": "48x48"
+    },
+    {
+      "name": "favicon-16x16.png",
+      "size": "16x16"
+    },
+    {
+      "name": "favicon-32x32.png",
+      "size": "32x32"
+    },
+    {
+      "name": "favicon-48x48.png",
+      "size": "48x48"
+    },
+    {
+      "name": "apple-touch-icon.png",
+      "size": "180x180"
+    },
+    {
+      "name": "android-chrome-192x192.png",
+      "size": "192x192"
+    },
+    {
+      "name": "android-chrome-512x512.png",
+      "size": "512x512"
+    },
+    {
+      "name": "mstile-150x150.png",
+      "size": "150x150"
+    }
+  ],
+  "html_snippet": "<!-- Favicon -->\n<link rel=\"icon\" type=\"image/x-icon\" href=\"favicon.ico\">\n<link rel=\"icon\" type=\"image/png\" sizes=\"32x32\" href=\"favicon-32x32.png\">\n<link rel=\"icon\" type=\"image/png\" sizes=\"16x16\" href=\"favicon-16x16.png\">\n<link rel=\"icon\" type=\"image/png\" sizes=\"48x48\" href=\"favicon-48x48.png\">\n<!-- Apple Touch Icon -->\n<link rel=\"apple-touch-icon\" sizes=\"180x180\" href=\"apple-touch-icon.png\">\n<!-- Android Chrome -->\n<link rel=\"icon\" type=\"image/png\" sizes=\"192x192\" href=\"android-chrome-192x192.png\">\n<link rel=\"icon\" type=\"image/png\" sizes=\"512x512\" href=\"android-chrome-512x512.png\">\n<link rel=\"manifest\" href=\"manifest.json\">\n<meta name=\"application-name\" content=\"FixedTest\">\n<meta name=\"theme-color\" content=\"#2196f3\">\n<!-- Microsoft Tiles -->\n<meta name=\"msapplication-config\" content=\"browserconfig.xml\">\n<meta name=\"msapplication-TileColor\" content=\"#2196f3\">\n<meta name=\"msapplication-TileImage\" content=\"mstile-150x150.png\">",
+  "manifest": {
+    "name": "FixedTest",
+    "short_name": "FixedTest",
+    "description": "FixedTest manifest",
+    "start_url": "/",
+    "display": "standalone",
+    "background_color": "#ffffff",
+    "theme_color": "#2196f3",
+    "icons": [
+      {
+        "src": "android-chrome-192x192.png",
+        "sizes": "192x192",
+        "type": "image/png"
+      },
+      {
+        "src": "android-chrome-512x512.png",
+        "sizes": "512x512",
+        "type": "image/png"
+      }
+    ]
+  }
+}

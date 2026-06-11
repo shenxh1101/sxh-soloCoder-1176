@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>图标批量生成器 - Favicon & App Icons Generator</title>
+<link rel="stylesheet" href="/static/css/style.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎨</text></svg>">
+</head>
+<body>
+<div class="container">
+    <header class="header">
+        <h1>🎨 图标批量生成器</h1>
+        <p class="subtitle">上传高清图片，一键生成 favicon、苹果/安卓/微软图标，支持美化预览</p>
+    </header>
+
+    <div class="main-layout">
+        <section class="upload-section">
+            <div id="dropzone" class="dropzone">
+                <div class="dropzone-content">
+                    <div class="dropzone-icon">📁</div>
+                    <p class="dropzone-text">拖拽图片或 ZIP 包到这里</p>
+                    <p class="dropzone-hint">支持 PNG, JPG, GIF, BMP, WEBP, SVG, ICO | 批量用 ZIP</p>
+                    <button type="button" class="btn btn-primary" id="selectBtn">选择文件</button>
+                    <input type="file" id="fileInput" accept=".png,.jpg,.jpeg,.gif,.bmp,.webp,.svg,.ico,.zip" multiple style="display:none">
+                </div>
+                <div id="filePreview" class="file-preview hidden">
+                    <div class="preview-thumb" id="previewThumb">
+                        <img id="previewImg" alt="preview">
+                    </div>
+                    <div class="preview-info">
+                        <div id="previewName">filename</div>
+                        <div id="previewSize">size</div>
+                    </div>
+                    <button type="button" class="btn btn-small btn-remove" id="removeFile">×</button>
+                </div>
+            </div>
+            <div id="statusBar" class="status-bar hidden"></div>
+        </section>
+
+        <section class="config-section">
+            <div class="panel">
+                <h2>⚙️ 配置选项</h2>
+                <div class="form-group">
+                    <label>基础文件名</label>
+                    <input type="text" id="baseName" value="icon" placeholder="icon">
+                </div>
+                <div class="form-group">
+                    <label>应用名称 (manifest)</label>
+                    <input type="text" id="appName" value="My App" placeholder="My App">
+                </div>
+            </div>
+
+            <div class="panel">
+                <h3>🎨 美化处理</h3>
+                <div class="form-group">
+                    <label>
+                        <input type="checkbox" id="enableRounded">
+                        <span>启用圆角</span>
+                    </label>
+                    <div class="slider-group" id="roundedGroup" style="display:none">
+                        <label>圆角半径</label>
+                        <input type="range" id="cornerRadius" min="0" max="256" value="32">
+                        <span id="cornerRadiusVal">32px</span>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>背景填充色</label>
+                    <div class="color-input">
+                        <input type="color" id="bgColor" value="#ffffff">
+                        <input type="text" id="bgColorHex" value="#ffffff">
+                        <label class="checkbox-inline">
+                            <input type="checkbox" id="transparentBg" checked>
+                            透明
+                        </label>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>
+                        <input type="checkbox" id="enableShadow">
+                        <span>启用阴影</span>
+                    </label>
+                    <div class="shadow-group" id="shadowGroup" style="display:none">
+                        <div class="slider-group">
+                            <label>X 偏移</label>
+                            <input type="range" id="shadowOffsetX" min="-50" max="50" value="4">
+                            <span id="shadowOffsetXVal">4px</span>
+                        </div>
+                        <div class="slider-group">
+                            <label>Y 偏移</label>
+                            <input type="range" id="shadowOffsetY" min="-50" max="50" value="4">
+                            <span id="shadowOffsetYVal">4px</span>
+                        </div>
+                        <div class="slider-group">
+                            <label>模糊</label>
+                            <input type="range" id="shadowBlur" min="0" max="50" value="8">
+                            <span id="shadowBlurVal">8px</span>
+                        </div>
+                        <div class="slider-group">
+                            <label>不透明度</label>
+                            <input type="range" id="shadowOpacity" min="0" max="100" value="50">
+                            <span id="shadowOpacityVal">50%</span>
+                        </div>
+                        <div class="color-input">
+                            <label>阴影颜色</label>
+                            <input type="color" id="shadowColor" value="#000000">
+                            <input type="text" id="shadowColorHex" value="#000000">
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="panel">
+                <h3>📱 主题配置</h3>
+                <div class="color-input-row">
+                    <label>主题色 (theme-color)</label>
+                    <input type="color" id="themeColor" value="#2196f3">
+                    <input type="text" id="themeColorHex" value="#2196f3">
+                </div>
+                <div class="color-input-row">
+                    <label>Manifest 背景色</label>
+                    <input type="color" id="manifestBg" value="#ffffff">
+                    <input type="text" id="manifestBgHex" value="#ffffff">
+                </div>
+                <div class="color-input-row">
+                    <label>微软磁贴色</label>
+                    <input type="color" id="tileColor" value="#2196f3">
+                    <input type="text" id="tileColorHex" value="#2196f3">
+                </div>
+            </div>
+
+            <div class="panel">
+                <h3>📐 自定义尺寸</h3>
+                <div id="customSizes" class="custom-sizes"></div>
+                <div class="add-size-row">
+                    <input type="number" id="newSize" placeholder="尺寸 (px)" min="1" max="4096">
+                    <select id="newFormat">
+                        <option value="png">PNG</option>
+                        <option value="jpg">JPG</option>
+                        <option value="ico">ICO</option>
+                    </select>
+                    <input type="text" id="newName" placeholder="文件名 (可选)">
+                    <button type="button" class="btn btn-secondary" id="addSizeBtn">+ 添加</button>
+                </div>
+                <div class="excludes-group">
+                    <h4>排除标准尺寸</h4>
+                    <label class="checkbox-inline"><input type="checkbox" class="exclude" value="favicon"> favicon.ico (16/32/48)</label>
+                    <label class="checkbox-inline"><input type="checkbox" class="exclude" value="apple-touch-icon"> Apple Touch (180)</label>
+                    <label class="checkbox-inline"><input type="checkbox" class="exclude" value="android-chrome-192x192"> Android 192</label>
+                    <label class="checkbox-inline"><input type="checkbox" class="exclude" value="android-chrome-512x512"> Android 512</label>
+                    <label class="checkbox-inline"><input type="checkbox" class="exclude" value="mstile-150x150"> MS Tile 150</label>
+                </div>
+            </div>
+
+            <div class="action-row">
+                <button type="button" class="btn btn-primary btn-large" id="generateBtn" disabled>🚀 生成图标</button>
+                <button type="button" class="btn btn-secondary btn-large" id="resetBtn">🔄 重置</button>
+            </div>
+        </section>
+    </div>
+
+    <section id="resultSection" class="result-section hidden">
+        <div class="panel">
+            <div class="panel-header">
+                <h2>✅ 生成结果</h2>
+                <div class="panel-actions">
+                    <span id="cachedBadge" class="badge badge-info hidden">⚡ 缓存命中</span>
+                    <a id="downloadAll" class="btn btn-success" href="#">📦 下载全部 ZIP</a>
+                </div>
+            </div>
+
+            <div class="tabs">
+                <button class="tab-btn active" data-tab="preview">🖼️ 预览</button>
+                <button class="tab-btn" data-tab="files">📁 文件列表</button>
+                <button class="tab-btn" data-tab="snippet">📝 HTML 代码</button>
+                <button class="tab-btn" data-tab="manifest">📋 Manifest</button>
+            </div>
+
+            <div class="tab-content active" data-tab="preview">
+                <div class="device-previews">
+                    <div class="device-preview">
+                        <div class="device-label">🌐 浏览器标签页</div>
+                        <div class="browser-mock">
+                            <div class="browser-tabs">
+                                <div class="browser-tab active">
+                                    <div class="favicon-slot" id="browserFavicon"></div>
+                                    <span>网站标题</span>
+                                </div>
+                                <div class="browser-tab">新标签页</div>
+                            </div>
+                            <div class="browser-address">
+                                <span class="lock">🔒</span>
+                                <span>https://example.com/</span>
+                            </div>
+                            <div class="browser-content">
+                                <div class="page-favicon">
+                                    <div class="page-title" id="pageTitle">欢迎访问</div>
+                                    <div class="page-desc">网站内容预览...</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="device-preview">
+                        <div class="device-label">📱 手机主屏幕</div>
+                        <div class="phone-mock">
+                            <div class="phone-notch"></div>
+                            <div class="phone-screen">
+                                <div class="status-bar">9:41 📶 🔋</div>
+                                <div class="app-grid">
+                                    <div class="app-icon">
+                                        <div class="icon-box" id="iosIcon"></div>
+                                        <span>App</span>
+                                    </div>
+                                    <div class="app-icon">
+                                        <div class="icon-box" id="androidIcon"></div>
+                                        <span>Chrome</span>
+                                    </div>
+                                    <div class="app-icon dummy"><div class="icon-box" style="background:#e74c3c">💬</div><span>消息</span></div>
+                                    <div class="app-icon dummy"><div class="icon-box" style="background:#2ecc71">📷</div><span>相机</span></div>
+                                    <div class="app-icon dummy"><div class="icon-box" style="background:#3498db">📧</div><span>邮件</span></div>
+                                    <div class="app-icon dummy"><div class="icon-box" style="background:#9b59b6">🎵</div><span>音乐</span></div>
+                                </div>
+                                <div class="dock">
+                                    <div class="app-icon dummy"><div class="icon-box" style="background:#1abc9c">📞</div></div>
+                                    <div class="app-icon dummy"><div class="icon-box" style="background:#34495e">💻</div></div>
+                                    <div class="app-icon dummy"><div class="icon-box" style="background:#f39c12">🧭</div></div>
+                                </div>
+                            </div>
+                            <div class="phone-home"></div>
+                        </div>
+                    </div>
+                    <div class="device-preview">
+                        <div class="device-label">🏁 Windows 磁贴</div>
+                        <div class="tile-mock">
+                            <div class="tile-row">
+                                <div class="tile wide" id="tileIcon">
+                                    <div class="tile-content"></div>
+                                </div>
+                                <div class="tile" style="background:#e74c3c">📧</div>
+                            </div>
+                            <div class="tile-row">
+                                <div class="tile" style="background:#3498db">💬</div>
+                                <div class="tile" style="background:#2ecc71">🎵</div>
+                                <div class="tile" style="background:#f39c12">📷</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="gallery" id="iconGallery"></div>
+            </div>
+
+            <div class="tab-content" data-tab="files">
+                <table class="file-table">
+                    <thead>
+                        <tr><th>文件名</th><th>尺寸</th><th>预览</th><th>操作</th></tr>
+                    </thead>
+                    <tbody id="fileTableBody"></tbody>
+                </table>
+            </div>
+
+            <div class="tab-content" data-tab="snippet">
+                <div class="code-header">
+                    <span>HTML 代码片段 (插入到 &lt;head&gt; 中)</span>
+                    <button type="button" class="btn btn-small btn-secondary" id="copySnippet">📋 复制</button>
+                </div>
+                <pre><code id="snippetCode"></code></pre>
+            </div>
+
+            <div class="tab-content" data-tab="manifest">
+                <div class="code-header">
+                    <span>manifest.json</span>
+                    <button type="button" class="btn btn-small btn-secondary" id="copyManifest">📋 复制</button>
+                </div>
+                <pre><code id="manifestCode"></code></pre>
+                <div class="code-header">
+                    <span>browserconfig.xml</span>
+                    <button type="button" class="btn btn-small btn-secondary" id="copyBc">📋 复制</button>
+                </div>
+                <pre><code id="bcCode"></code></pre>
+            </div>
+        </div>
+
+        <div id="batchSection" class="batch-section hidden">
+            <div class="panel-header">
+                <h2>📦 批量处理结果</h2>
+                <a id="batchDownload" class="btn btn-success" href="#">📦 下载全部 ZIP</a>
+            </div>
+            <div id="batchResults" class="batch-results"></div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <p>基于 Flask + Pillow 构建 | 支持 SHA256 哈希缓存加速</p>
+    </footer>
+</div>
+
+<div id="toast" class="toast hidden"></div>
+
+<script src="/static/js/app.js"></script>
+</body>
+</html>
